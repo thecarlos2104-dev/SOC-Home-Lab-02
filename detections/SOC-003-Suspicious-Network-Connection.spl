@@ -1,0 +1,18 @@
+
+index=main host=W11 source="*Sysmon*"
+| rex field=_raw "<EventID>(?<EventID>[0-9]+)</EventID>"
+| where EventID=3
+| rex field=_raw "<Data Name=['\"]Image['\"]>(?<Process>[^<]*)</Data>"
+| rex field=_raw "<Data Name=['\"]User['\"]>(?<User>[^<]*)</Data>"
+| rex field=_raw "<Data Name=['\"]SourceIp['\"]>(?<SourceIP>[^<]*)</Data>"
+| rex field=_raw "<Data Name=['\"]DestinationIp['\"]>(?<DestinationIP>[^<]*)</Data>"
+| rex field=_raw "<Data Name=['\"]DestinationPort['\"]>(?<DestinationPort>[^<]*)</Data>"
+| rex field=_raw "<Data Name=['\"]Initiated['\"]>(?<Initiated>[^<]*)</Data>"
+| where Initiated="true"
+| where like(lower(Process),"%powershell.exe")
+    OR like(lower(Process),"%pwsh.exe")
+| where DestinationPort IN ("4444","5555","8080","8888")
+| eval Severity="Medium"
+| eval MITRE="T1571"
+| table _time host User Process SourceIP DestinationIP DestinationPort Severity MITRE
+| sort - _time
