@@ -1,0 +1,10 @@
+
+index=main source="WinEventLog:Security" earliest=-5m latest=now
+| rex field=_raw "<EventID>(?<EventID>[0-9]+)</EventID>"
+| where EventID=4625
+| rex field=_raw "<Data Name=['\"]TargetUserName['\"]>(?<Username>[^<]*)</Data>"
+| fillnull value="Unknown" Username
+| stats count as FailedAttempts min(_time) as FirstAttempt max(_time) as LastAttempt by host, Username
+| where FailedAttempts >= 5
+| convert ctime(FirstAttempt) ctime(LastAttempt)
+| sort - FailedAttempts
