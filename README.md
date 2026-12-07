@@ -39,6 +39,43 @@ All security simulations were conducted in an authorized, controlled virtual lab
 
 ## Lab Architecture
 
+```mermaid
+flowchart TD
+    subgraph LAB["VirtualBox - SOC-LAB-NET"]
+        DC["Windows Server - SERVER01<br/>Active Directory / DNS<br/>192.168.10.10"]
+        WIN["Windows 11 - W11<br/>192.168.10.60<br/>Sysmon + Windows Event Logs"]
+        UF["Splunk Universal Forwarder"]
+        SIEM["Ubuntu Server<br/>192.168.10.100<br/>Splunk Enterprise"]
+        FW["UFW Firewall"]
+        CA["Private PKI<br/>SOC Lab Root CA"]
+
+        WIN --> UF
+        WIN -. DNS .-> DC
+        UF -->|TLS TCP 9998| FW
+        FW --> SIEM
+        CA -. Certificate Trust .-> UF
+        CA -. Signed Certificates .-> SIEM
+    end
+
+    SIEM --> DET["Detection Engineering<br/>4 Custom Detection Rules"]
+    SIEM --> ALERT["Automated Security Alerts"]
+    SIEM --> DASH["SOC Dashboard<br/>11 Monitoring Panels"]
+    SIEM --> IR["Incident Investigation<br/>INC-2026-001"]
+
+    WIN -->|HTTPS TCP 8000| FW
+
+    style DC fill:#1e40af,color:#fff
+    style WIN fill:#1e40af,color:#fff
+    style UF fill:#334155,color:#fff
+    style SIEM fill:#15803d,color:#fff
+    style FW fill:#b91c1c,color:#fff
+    style CA fill:#7e22ce,color:#fff
+    style DET fill:#334155,color:#fff
+    style ALERT fill:#334155,color:#fff
+    style DASH fill:#334155,color:#fff
+    style IR fill:#334155,color:#fff
+```
+
 | System | IP Address | Role |
 |---|---|---|
 | SERVER01 | 192.168.10.10 | Active Directory and DNS |
