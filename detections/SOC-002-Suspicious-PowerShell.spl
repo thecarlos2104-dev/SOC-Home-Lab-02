@@ -1,0 +1,14 @@
+
+index=main host=W11 source="*Sysmon*"
+| rex field=_raw "<EventID>(?<EventID>[0-9]+)</EventID>"
+| where EventID=1
+| rex field=_raw "<Data Name=['\"]Image['\"]>(?<Process>[^<]*)</Data>"
+| rex field=_raw "<Data Name=['\"]CommandLine['\"]>(?<CommandLine>[^<]*)</Data>"
+| rex field=_raw "<Data Name=['\"]User['\"]>(?<User>[^<]*)</Data>"
+| where like(lower(Process),"%powershell.exe")
+    OR like(lower(Process),"%pwsh.exe")
+| where match(lower(CommandLine),"encodedcommand|executionpolicy\s+bypass|windowstyle\s+hidden|frombase64string|invoke-expression")
+| eval Severity="Medium"
+| eval MITRE="T1059.001"
+| table _time host User CommandLine Severity MITRE
+| sort - _time
