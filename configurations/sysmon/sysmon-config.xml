@@ -1,0 +1,36 @@
+<!--
+    SOC Home Lab #02
+    Sysmon Endpoint Monitoring Configuration
+    Purpose: Security monitoring and threat detection
+-->
+
+<Sysmon schemaversion="4.90">
+    <HashAlgorithms>SHA256</HashAlgorithms>
+    <EventFiltering>
+
+        <!-- Event ID 1: Process Creation -->
+        <ProcessCreate onmatch="exclude">
+        </ProcessCreate>
+
+        <!-- Event ID 3: Network Connections -->
+        <NetworkConnect onmatch="exclude">
+        </NetworkConnect>
+
+        <!-- Event ID 22: DNS Queries -->
+        <DnsQuery onmatch="exclude">
+        </DnsQuery>
+
+        <!-- Event ID 11: Selected File Creation -->
+        <FileCreate onmatch="include">
+            <TargetFilename condition="end with">.exe</TargetFilename>
+            <TargetFilename condition="end with">.ps1</TargetFilename>
+            <TargetFilename condition="end with">.bat</TargetFilename>
+        </FileCreate>
+
+        <!-- Event IDs 12-14: Registry Activity -->
+        <RegistryEvent onmatch="include">
+            <TargetObject condition="contains">\CurrentVersion\Run</TargetObject>
+        </RegistryEvent>
+
+    </EventFiltering>
+</Sysmon>
