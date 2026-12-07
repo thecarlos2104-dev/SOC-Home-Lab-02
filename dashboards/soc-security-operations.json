@@ -1,0 +1,482 @@
+{
+    "title": "SOC Security Operations Dashboard",
+    "description": "Security monitoring, threat detection and incident investigation using Windows Event Logs and Sysmon.",
+    "inputs": {
+        "input_global_trp": {
+            "options": {
+                "defaultValue": "-24h@h,now",
+                "token": "global_time"
+            },
+            "title": "Global Time Range",
+            "type": "input.timerange"
+        }
+    },
+    "defaults": {
+        "dataSources": {
+            "ds.search": {
+                "options": {
+                    "queryParameters": {
+                        "earliest": "$global_time.earliest$",
+                        "latest": "$global_time.latest$"
+                    }
+                }
+            },
+            "ds.spl2": {
+                "options": {
+                    "queryParameters": {
+                        "earliest": "$global_time.earliest$",
+                        "latest": "$global_time.latest$"
+                    }
+                }
+            }
+        },
+        "visualizations": {
+            "global": {
+                "showProgressBar": true
+            }
+        }
+    },
+    "visualizations": {
+        "viz_eEFgYQJK": {
+            "type": "splunk.singlevalue",
+            "title": "Total Endpoint Events",
+            "dataSources": {
+                "primary": "ds_OPoNu09l"
+            },
+            "options": {
+                "backgroundColor": "#19232E",
+                "majorColor": "#22C55E"
+            },
+            "containerOptions": {
+                "title": {
+                    "color": "#FFFFFF"
+                },
+                "description": {
+                    "color": "#94A3B8"
+                }
+            }
+        },
+        "viz_PEQma9oL": {
+            "type": "splunk.singlevalue",
+            "title": "Total Sysmon Events",
+            "dataSources": {
+                "primary": "ds_Z8PHMALY"
+            },
+            "options": {
+                "backgroundColor": "#19232E",
+                "majorColor": "#60A5FA"
+            },
+            "containerOptions": {
+                "title": {
+                    "color": "#FFFFFF"
+                },
+                "description": {
+                    "color": "#94A3B8"
+                }
+            }
+        },
+        "viz_aWQDd7zp": {
+            "type": "splunk.singlevalue",
+            "title": "Monitored Endpoints",
+            "dataSources": {
+                "primary": "ds_59QHUSvx"
+            },
+            "options": {
+                "backgroundColor": "#19232E",
+                "majorColor": "#C4B5FD"
+            },
+            "containerOptions": {
+                "title": {
+                    "color": "#FFFFFF"
+                },
+                "description": {
+                    "color": "#94A3B8"
+                }
+            }
+        },
+        "viz_63J88TPM": {
+            "type": "splunk.bar",
+            "title": "Sysmon Endpoint Activity",
+            "dataSources": {
+                "primary": "ds_7rpi1bph"
+            },
+            "options": {
+                "backgroundColor": "#19232E",
+                "seriesColors": [
+                    "#8B5CF6"
+                ],
+                "legendDisplay": "off"
+            },
+            "containerOptions": {
+                "title": {
+                    "color": "#FFFFFF"
+                },
+                "description": {
+                    "color": "#94A3B8"
+                }
+            },
+            "description": "Endpoint activity classified by Sysmon Event ID."
+        },
+        "viz_2Coyi9E6": {
+            "type": "splunk.line",
+            "title": "Failed Logon Attempts Over Time",
+            "dataSources": {
+                "primary": "ds_CGaxAlJ2"
+            },
+            "options": {
+                "backgroundColor": "#19232E",
+                "seriesColors": [
+                    "#EF4444"
+                ],
+                "legendDisplay": "off"
+            },
+            "containerOptions": {
+                "title": {
+                    "color": "#FFFFFF"
+                },
+                "description": {
+                    "color": "#94A3B8"
+                }
+            },
+            "description": "Windows authentication failures — Event ID 4625."
+        },
+        "viz_X14w0wif": {
+            "type": "splunk.bar",
+            "title": "Top 10 Destination Ports",
+            "dataSources": {
+                "primary": "ds_sxHkcUPO"
+            },
+            "options": {
+                "backgroundColor": "#19232E",
+                "seriesColors": [
+                    "#3B82F6"
+                ],
+                "legendDisplay": "off"
+            },
+            "containerOptions": {
+                "title": {
+                    "color": "#FFFFFF"
+                },
+                "description": {
+                    "color": "#94A3B8"
+                }
+            },
+            "description": "Network connections by destination port."
+        },
+        "viz_kljNNAb3": {
+            "type": "splunk.bar",
+            "title": "Top 10 DNS Queries",
+            "dataSources": {
+                "primary": "ds_GVOcAk30"
+            },
+            "options": {
+                "backgroundColor": "#19232E",
+                "seriesColors": [
+                    "#14B8A6"
+                ],
+                "legendDisplay": "off"
+            },
+            "containerOptions": {
+                "title": {
+                    "color": "#FFFFFF"
+                },
+                "description": {
+                    "color": "#94A3B8"
+                }
+            },
+            "description": "Most frequently queried domains from monitored endpoints."
+        },
+        "viz_WW5hSoAr": {
+            "type": "splunk.table",
+            "title": "Suspicious PowerShell Execution",
+            "dataSources": {
+                "primary": "ds_RGQWDoLA"
+            },
+            "options": {
+                "backgroundColor": "#19232E"
+            },
+            "containerOptions": {
+                "title": {
+                    "color": "#FFFFFF"
+                },
+                "description": {
+                    "color": "#94A3B8"
+                }
+            },
+            "description": "Potentially suspicious PowerShell command-line activity"
+        },
+        "viz_BUmFulAX": {
+            "type": "splunk.table",
+            "title": "Suspicious Network Connections",
+            "dataSources": {
+                "primary": "ds_cGFiEtpA"
+            },
+            "options": {
+                "backgroundColor": "#19232E"
+            },
+            "containerOptions": {
+                "title": {
+                    "color": "#FFFFFF"
+                },
+                "description": {
+                    "color": "#94A3B8"
+                }
+            },
+            "description": "PowerShell connections to selected non-standard ports."
+        },
+        "viz_TaD2Vlyh": {
+            "type": "splunk.table",
+            "title": "Failed DNS Queries",
+            "dataSources": {
+                "primary": "ds_BCPUipFr"
+            },
+            "options": {
+                "backgroundColor": "#19232E"
+            },
+            "containerOptions": {
+                "title": {
+                    "color": "#FFFFFF"
+                },
+                "description": {
+                    "color": "#94A3B8"
+                }
+            },
+            "description": "NXDOMAIN queries excluding reverse DNS lookups"
+        },
+        "viz_7O0Bxhh7": {
+            "type": "splunk.table",
+            "title": "Correlated Security Events",
+            "dataSources": {
+                "primary": "ds_LstZvieM"
+            },
+            "options": {
+                "backgroundColor": "#19232E"
+            },
+            "containerOptions": {
+                "title": {
+                    "color": "#FFFFFF"
+                },
+                "description": {
+                    "color": "#94A3B8"
+                }
+            },
+            "description": "Correlation of process creation, DNS queries and network connections using Sysmon ProcessGuid"
+        }
+    },
+    "dataSources": {
+        "ds_59QHUSvx": {
+            "name": "Monitored Endpoints Search",
+            "options": {
+                "query": "index=main\n| stats dc(host) as MonitoredEndpoints"
+            },
+            "type": "ds.search"
+        },
+        "ds_OPoNu09l": {
+            "name": "Total Endpoint Events Search",
+            "options": {
+                "query": "index=main host=W11\n| stats count as TotalEvents"
+            },
+            "type": "ds.search"
+        },
+        "ds_Z8PHMALY": {
+            "name": "Total Sysmon Events Search",
+            "options": {
+                "query": "index=main host=W11 source=\"*Sysmon*\"\n| stats count as SysmonEvents"
+            },
+            "type": "ds.search"
+        },
+        "ds_7rpi1bph": {
+            "name": "Sysmon Activity Search",
+            "options": {
+                "query": "index=main host=W11 source=\"*Sysmon*\"\n| rex field=_raw \"<EventID>(?<EventID>[0-9]+)</EventID>\"\n| eval Activity=case(\n    EventID=1,\"Process Creation\",\n    EventID=3,\"Network Connection\",\n    EventID=5,\"Process Terminated\",\n    EventID=11,\"File Creation\",\n    EventID=12,\"Registry Activity\",\n    EventID=13,\"Registry Value Set\",\n    EventID=22,\"DNS Query\",\n    EventID=16,\"Configuration Change\",\n    EventID=4,\"Service State Change\",\n    true(),\"Other\")\n| stats count by Activity\n| sort - count"
+            },
+            "type": "ds.search"
+        },
+        "ds_CGaxAlJ2": {
+            "name": "Failed Logon Attempts Search",
+            "options": {
+                "query": "index=main source=\"WinEventLog:Security\"\n| rex field=_raw \"<EventID>(?<EventID>[0-9]+)</EventID>\"\n| where EventID=4625\n| timechart span=15m count as FailedLogons"
+            },
+            "type": "ds.search"
+        },
+        "ds_sxHkcUPO": {
+            "name": "Destination Ports Search",
+            "options": {
+                "query": "index=main host=W11 source=\"*Sysmon*\"\n| rex field=_raw \"<EventID>(?<EventID>[0-9]+)</EventID>\"\n| where EventID=3\n| rex field=_raw \"<Data Name=['\\\"]DestinationPort['\\\"]>(?<DestinationPort>[^<]*)</Data>\"\n| stats count as Connections by DestinationPort\n| sort - Connections\n| head 10"
+            },
+            "type": "ds.search"
+        },
+        "ds_GVOcAk30": {
+            "name": "DNS Monitoring Search",
+            "options": {
+                "query": "index=main host=W11 source=\"*Sysmon*\"\n| rex field=_raw \"<EventID>(?<EventID>[0-9]+)</EventID>\"\n| where EventID=22\n| rex field=_raw \"<Data Name=['\\\"]QueryName['\\\"]>(?<Domain>[^<]*)</Data>\"\n| eval Domain=lower(rtrim(Domain,\".\"))\n| stats count as DNSQueries by Domain\n| sort - DNSQueries\n| head 10"
+            },
+            "type": "ds.search"
+        },
+        "ds_BCPUipFr": {
+            "name": "Failed DNS Queries Search",
+            "options": {
+                "query": "index=main host=W11 source=\"*Sysmon*\"\n| rex field=_raw \"<EventID>(?<EventID>[0-9]+)</EventID>\"\n| where EventID=22\n| rex field=_raw \"<Data Name=['\\\"]QueryName['\\\"]>(?<Domain>[^<]*)</Data>\"\n| rex field=_raw \"<Data Name=['\\\"]QueryStatus['\\\"]>(?<QueryStatus>[^<]*)</Data>\"\n| rex field=_raw \"<Data Name=['\\\"]Image['\\\"]>(?<Process>[^<]*)</Data>\"\n| eval Domain=lower(rtrim(Domain,\".\"))\n| where QueryStatus=\"9003\"\n| where NOT like(Domain,\"%.in-addr.arpa\")\n    AND NOT like(Domain,\"%.ip6.arpa\")\n| stats count as FailedQueries values(Process) as Processes by host Domain\n| sort - FailedQueries"
+            },
+            "type": "ds.search"
+        },
+        "ds_RGQWDoLA": {
+            "name": "Suspicious PowerShell Search",
+            "options": {
+                "query": "index=main host=W11 source=\"*Sysmon*\"\n| rex field=_raw \"<EventID>(?<EventID>[0-9]+)</EventID>\"\n| where EventID=1\n| rex field=_raw \"<Data Name=['\\\"]Image['\\\"]>(?<Process>[^<]*)</Data>\"\n| rex field=_raw \"<Data Name=['\\\"]CommandLine['\\\"]>(?<CommandLine>[^<]*)</Data>\"\n| rex field=_raw \"<Data Name=['\\\"]User['\\\"]>(?<User>[^<]*)</Data>\"\n| where like(lower(Process),\"%powershell.exe\")\n    OR like(lower(Process),\"%pwsh.exe\")\n| where match(lower(CommandLine),\"encodedcommand|executionpolicy\\s+bypass|windowstyle\\s+hidden|frombase64string|invoke-expression\")\n| eval Severity=\"Medium\"\n| eval MITRE=\"T1059.001\"\n| table _time host User CommandLine Severity MITRE\n| sort - _time"
+            },
+            "type": "ds.search"
+        },
+        "ds_cGFiEtpA": {
+            "name": "Suspicious Network Connections Search",
+            "options": {
+                "query": "index=main host=W11 source=\"*Sysmon*\"\n| rex field=_raw \"<EventID>(?<EventID>[0-9]+)</EventID>\"\n| where EventID=3\n| rex field=_raw \"<Data Name=['\\\"]Image['\\\"]>(?<Process>[^<]*)</Data>\"\n| rex field=_raw \"<Data Name=['\\\"]User['\\\"]>(?<User>[^<]*)</Data>\"\n| rex field=_raw \"<Data Name=['\\\"]SourceIp['\\\"]>(?<SourceIP>[^<]*)</Data>\"\n| rex field=_raw \"<Data Name=['\\\"]DestinationIp['\\\"]>(?<DestinationIP>[^<]*)</Data>\"\n| rex field=_raw \"<Data Name=['\\\"]DestinationPort['\\\"]>(?<DestinationPort>[^<]*)</Data>\"\n| rex field=_raw \"<Data Name=['\\\"]Initiated['\\\"]>(?<Initiated>[^<]*)</Data>\"\n| where Initiated=\"true\"\n| where like(lower(Process),\"%powershell.exe\")\n    OR like(lower(Process),\"%pwsh.exe\")\n| where DestinationPort IN (\"4444\",\"5555\",\"8080\",\"8888\")\n| eval Severity=\"Medium\"\n| eval MITRE=\"T1571\"\n| table _time host User SourceIP DestinationIP DestinationPort Severity MITRE\n| sort - _time"
+            },
+            "type": "ds.search"
+        },
+        "ds_LstZvieM": {
+            "name": "Incident Correlation Search",
+            "options": {
+                "query": "index=main host=W11 source=\"*Sysmon*\"\n| rex field=_raw \"<EventID>(?<EventID>[0-9]+)</EventID>\"\n| where EventID IN (1,3,22)\n| rex field=_raw \"<Data Name=['\\\"]ProcessGuid['\\\"]>(?<ProcessGuid>[^<]*)</Data>\"\n| rex field=_raw \"<Data Name=['\\\"]Image['\\\"]>(?<Process>[^<]*)</Data>\"\n| rex field=_raw \"<Data Name=['\\\"]User['\\\"]>(?<User>[^<]*)</Data>\"\n| rex field=_raw \"<Data Name=['\\\"]QueryName['\\\"]>(?<Domain>[^<]*)</Data>\"\n| rex field=_raw \"<Data Name=['\\\"]DestinationIp['\\\"]>(?<DestinationIP>[^<]*)</Data>\"\n| rex field=_raw \"<Data Name=['\\\"]DestinationPort['\\\"]>(?<DestinationPort>[^<]*)</Data>\"\n| where like(lower(Process),\"%powershell.exe\")\n| stats values(EventID) as EventIDs\n    values(User) as User\n    values(Domain) as Domains\n    values(DestinationIP) as DestinationIPs\n    values(DestinationPort) as Ports\n    min(_time) as FirstSeen\n    max(_time) as LastSeen\n    count as TotalEvents\n    by host ProcessGuid\n| where mvcount(EventIDs)=3\n| sort - LastSeen\n| convert ctime(FirstSeen) ctime(LastSeen)\n| table host User EventIDs Domains DestinationIPs Ports TotalEvents FirstSeen LastSeen ProcessGuid"
+            },
+            "type": "ds.search"
+        }
+    },
+    "layout": {
+        "globalInputs": [
+            "input_global_trp"
+        ],
+        "layoutDefinitions": {
+            "layout_1": {
+                "options": {
+                    "height": 1910,
+                    "width": 1440,
+                    "backgroundColor": "#0D1117",
+                    "gutterSize": 8
+                },
+                "structure": [
+                    {
+                        "item": "viz_eEFgYQJK",
+                        "position": {
+                            "x": 0,
+                            "y": 0,
+                            "w": 480,
+                            "h": 150
+                        },
+                        "type": "block"
+                    },
+                    {
+                        "item": "viz_PEQma9oL",
+                        "position": {
+                            "x": 480,
+                            "y": 0,
+                            "w": 480,
+                            "h": 150
+                        },
+                        "type": "block"
+                    },
+                    {
+                        "item": "viz_aWQDd7zp",
+                        "position": {
+                            "x": 960,
+                            "y": 0,
+                            "w": 480,
+                            "h": 150
+                        },
+                        "type": "block"
+                    },
+                    {
+                        "item": "viz_63J88TPM",
+                        "position": {
+                            "x": 0,
+                            "y": 150,
+                            "w": 720,
+                            "h": 320
+                        },
+                        "type": "block"
+                    },
+                    {
+                        "item": "viz_2Coyi9E6",
+                        "position": {
+                            "x": 720,
+                            "y": 150,
+                            "w": 720,
+                            "h": 320
+                        },
+                        "type": "block"
+                    },
+                    {
+                        "item": "viz_X14w0wif",
+                        "position": {
+                            "x": 0,
+                            "y": 470,
+                            "w": 720,
+                            "h": 340
+                        },
+                        "type": "block"
+                    },
+                    {
+                        "item": "viz_kljNNAb3",
+                        "position": {
+                            "x": 720,
+                            "y": 470,
+                            "w": 720,
+                            "h": 340
+                        },
+                        "type": "block"
+                    },
+                    {
+                        "item": "viz_WW5hSoAr",
+                        "position": {
+                            "x": 0,
+                            "y": 810,
+                            "w": 1440,
+                            "h": 260
+                        },
+                        "type": "block"
+                    },
+                    {
+                        "item": "viz_BUmFulAX",
+                        "position": {
+                            "x": 0,
+                            "y": 1070,
+                            "w": 1440,
+                            "h": 240
+                        },
+                        "type": "block"
+                    },
+                    {
+                        "item": "viz_TaD2Vlyh",
+                        "position": {
+                            "x": 0,
+                            "y": 1310,
+                            "w": 1440,
+                            "h": 280
+                        },
+                        "type": "block"
+                    },
+                    {
+                        "item": "viz_7O0Bxhh7",
+                        "position": {
+                            "x": 0,
+                            "y": 1590,
+                            "w": 1440,
+                            "h": 320
+                        },
+                        "type": "block"
+                    }
+                ],
+                "type": "grid"
+            }
+        },
+        "options": {},
+        "tabs": {
+            "items": [
+                {
+                    "label": "SOC Overview",
+                    "layoutId": "layout_1"
+                }
+            ]
+        }
+    }
+}
