@@ -1,0 +1,14 @@
+
+index=main host=W11 source="*Sysmon*"
+| rex field=_raw "<EventID>(?<EventID>[0-9]+)</EventID>"
+| where EventID=22
+| rex field=_raw "<Data Name=['\"]QueryName['\"]>(?<Domain>[^<]*)</Data>"
+| rex field=_raw "<Data Name=['\"]QueryStatus['\"]>(?<QueryStatus>[^<]*)</Data>"
+| rex field=_raw "<Data Name=['\"]Image['\"]>(?<Process>[^<]*)</Data>"
+| rex field=_raw "<Data Name=['\"]User['\"]>(?<User>[^<]*)</Data>"
+| eval Domain=lower(rtrim(Domain,"."))
+| where Domain="soc-test-c2.invalid"
+| eval Severity="Medium"
+| eval Classification="Controlled DNS Test"
+| table _time host User Process Domain QueryStatus Severity Classification
+| sort - _time
