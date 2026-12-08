@@ -182,3 +182,39 @@ while preserving SOC functionality.
 
 The environment remains a controlled educational lab
 rather than a fully hardened production deployment.
+
+
+## Security Validation Evidence
+
+### 1. Automated Detection Rules
+
+![Detection Rules](01-automated-detection-rules.webp)
+
+### 2. NTP Synchronization
+
+![NTP Synchronization](02-ntp-synchronization.webp)
+
+### 3. Private Root CA Validation
+
+![Root CA](03-root-ca-validation.webp)
+
+### 4. Server Certificate Validation
+
+![Server Certificate](04-server-certificate-validation.png)
+
+### 5. Invalid Certificate Identity Rejection
+
+![Identity Rejection](05-invalid-certificate-rejection.png)
+
+### 6. Untrusted CA Rejection
+
+![Untrusted CA](06-untrusted-ca-rejection.png)
+
+### 7. Trusted CA Recovery
+
+![TLS Recovery](07-trusted-ca-recovery.webp)
+
+### 8. Encrypted Log Ingestion
+
+![Encrypted Log Ingestion](08-encrypted-log-ingestion.webp)
+
