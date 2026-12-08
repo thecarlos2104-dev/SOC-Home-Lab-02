@@ -56,7 +56,7 @@ contacting actual malicious infrastructure.
 | SOC-001 | Every minute | 5 minutes | Medium | 5 seconds |
 | SOC-002 | Every minute | 5 minutes | Medium | 5 minutes |
 | SOC-003 | Every minute | 5 minutes | Medium | 5 minutes |
-| SOC-004 | Not confirmed | Not confirmed | Medium in SPL | Not confirmed |
+| SOC-004 | Every minute | 5 minutes | Medium | 5 minutes |
 
 ## Validation
 
@@ -74,7 +74,6 @@ connections, and simulated DNS indicators.
   ending in powershell.exe.
 - SOC-004 detects a specific test domain rather than general
   malicious DNS behavior.
-- SOC-004 scheduling requires additional verification.
 - Additional baselining and false-positive tuning are recommended.
 
 ## Future Improvements
