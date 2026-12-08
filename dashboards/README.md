@@ -77,3 +77,54 @@ The JSON source file is available in this directory:
 - PowerShell executable matching requires further tuning.
 - Production deployment requires additional baselining
   and performance testing.
+
+## Dashboard Screenshots
+
+### 1. SOC Overview
+
+Centralized security monitoring displaying 7,745 endpoint
+events, 6,797 Sysmon events, and one monitored endpoint
+during the selected 24-hour period.
+
+![SOC Overview](01-soc-overview.webp)
+
+### 2. Network and DNS Monitoring
+
+Network traffic analysis, destination port distribution,
+and frequently queried DNS domains.
+
+![Network and DNS Monitoring](02-network-dns-monitoring.webp)
+
+### 3. Threat Detection
+
+Controlled detection of suspicious PowerShell execution
+and outbound connections to selected destination ports.
+
+![Threat Detection](03-threat-detection.webp)
+
+### 4. Security Event Correlation
+
+Correlation of process creation, network connections,
+and DNS queries using Sysmon ProcessGuid.
+
+The controlled investigation correlated six events
+associated with the same PowerShell process.
+
+![Security Event Correlation](04-event-correlation.webp)
+
+## Observed Results
+
+| Metric | Observed Value |
+|---|---|
+| Total Endpoint Events | 7,745 |
+| Total Sysmon Events | 6,797 |
+| Monitored Endpoints | 1 |
+| Dashboard Panels | 11 |
+| Correlated Incident Events | 6 |
+
+These screenshots represent historical lab activity
+captured during controlled testing on December 1, 2026.
+
+TCP port 9997 appears in historical network telemetry
+because the screenshots were captured before the
+migration to encrypted forwarding on TCP port 9998.
