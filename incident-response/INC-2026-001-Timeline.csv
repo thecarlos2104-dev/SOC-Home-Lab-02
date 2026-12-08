@@ -1,0 +1,7 @@
+"_time",host,User,ProcessGuid,Activity,Process,CommandLine,Domain,DestinationIP,DestinationPort
+"2026-12-01T03:00:08.067+0000",W11,"W11\Carlos","{6796b4a6-3838-6b0e-1201-000000000600}","Process Creation","C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe","""C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe"" ",,,
+"2026-12-01T03:19:41.143+0000",W11,"W11\Carlos","{6796b4a6-3838-6b0e-1201-000000000600}","Network Connection","C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe",,,"192.168.10.100",8888
+"2026-12-01T03:29:15.196+0000",W11,"W11\Carlos","{6796b4a6-3838-6b0e-1201-000000000600}","DNS Query","C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe",,"splunk.com",,
+"2026-12-01T03:29:15.196+0000",W11,"W11\Carlos","{6796b4a6-3838-6b0e-1201-000000000600}","DNS Query","C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe",,"microsoft.com",,
+"2026-12-01T03:29:15.196+0000",W11,"W11\Carlos","{6796b4a6-3838-6b0e-1201-000000000600}","DNS Query","C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe",,"google.com",,
+"2026-12-01T03:29:32.690+0000",W11,"W11\Carlos","{6796b4a6-3838-6b0e-1201-000000000600}","DNS Query","C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe",,"soc-test-c2.invalid",,
