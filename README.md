@@ -8,7 +8,24 @@ This project focuses on building and securing a Security Operations Center (SOC)
 
 The environment integrates Splunk Enterprise, Active Directory infrastructure, Windows Event Logs, and Sysmon to collect, analyze, and correlate security events.
 
+
 All security simulations were conducted in an authorized, controlled virtual lab environment for educational purposes.
+
+## Project Documentation
+
+Explore the technical implementation, detection rules, security controls, and investigation evidence through the following sections.
+
+| Section | Description |
+|---|---|
+| [Configuration Files](configurations/) | Splunk, Universal Forwarder and Sysmon configurations |
+| [Detection Engineering](detections/README.md) | Four custom SPL detection rules and automated alerts |
+| [SOC Dashboard](dashboards/README.md) | Eleven monitoring panels, JSON source and visual evidence |
+| [Incident Investigation](incident-response/INC-2026-001-Report.md) | Incident investigation, timeline and supporting evidence |
+| [Security Hardening](security-hardening/README.md) | PKI, TLS, NTP and security validation evidence |
+| [Firewall Configuration](security-hardening/firewall-rules.md) | Network access control and firewall policies |
+
+## Project Objectives
+
 
 ## Project Objectives
 
