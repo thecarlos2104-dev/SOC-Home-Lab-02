@@ -162,3 +162,19 @@ documentation of controlled security activity.
 This investigation was performed exclusively within an
 authorized cybersecurity home lab for educational and
 professional development purposes.
+
+## Supporting Evidence
+
+- [Incident Timeline CSV](INC-2026-001-Timeline.csv)
+- [SOC Dashboard](../dashboards/README.md)
+
+### Correlated Security Events
+
+![Incident Correlation](../dashboards/04-event-correlation.webp)
+
+The investigation correlated six historical Sysmon events
+associated with the same PowerShell ProcessGuid.
+
+The timeline was independently retrieved again from Splunk
+to verify the original investigation findings.
+
